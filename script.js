@@ -299,4 +299,48 @@
     });
   });
 
+  const reasonCards = [...document.querySelectorAll('.reasons-list > li')];
+  reasonCards.forEach((item, index) => {
+    const reasonText = item.textContent.trim();
+    item.classList.add('reason-card');
+    item.innerHTML = `
+      <button class="reason-card-inner" type="button" aria-expanded="false" aria-label="Razón ${index + 1}: toca para revelar">
+        <span class="reason-face reason-front" aria-hidden="true">
+          <span class="reason-number"></span>
+          <span class="reason-front-copy"><strong>Revelar razón</strong><small>Toca para descubrirla</small></span>
+          <span class="reason-front-sparkle" aria-hidden="true">✦</span>
+        </span>
+        <span class="reason-face reason-back" aria-hidden="true">
+          <span class="reason-number"></span>
+          <span class="reason-text"></span>
+        </span>
+      </button>`;
+    item.querySelector('.reason-text').textContent = reasonText;
+  });
+
+  let openReasonIndex = -1;
+  function setReasonOpen(index, open) {
+    const card = reasonCards[index];
+    const button = card.querySelector('.reason-card-inner');
+    card.classList.toggle('is-open', open);
+    button.setAttribute('aria-expanded', String(open));
+    const reasonText = card.querySelector('.reason-text').textContent;
+    button.setAttribute('aria-label', open
+      ? `Razón ${index + 1}: ${reasonText}`
+      : `Razón ${index + 1}: toca para revelar`);
+  }
+
+  reasonCards.forEach((card, index) => {
+    card.querySelector('.reason-card-inner').addEventListener('click', () => {
+      if (openReasonIndex === index) {
+        setReasonOpen(index, false);
+        openReasonIndex = -1;
+        return;
+      }
+      if (openReasonIndex !== -1) setReasonOpen(openReasonIndex, false);
+      setReasonOpen(index, true);
+      openReasonIndex = index;
+    });
+  });
+
 })();
