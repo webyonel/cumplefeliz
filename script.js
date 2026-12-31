@@ -228,4 +228,75 @@
     return `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
   }
 
+  const confettiColors = ['#602596', '#7d5a9e', '#a78bfa', '#f0abfc', '#f9a8d4', '#fcd34d', '#ffffff'];
+  const PHOTO_TAPS = 5;
+
+  function burstConfetti(host, originX, originY, amount) {
+    for (let i = 0; i < amount; i++) {
+      const piece = document.createElement('span');
+      piece.className = 'confetti-piece';
+      const size = 4 + Math.random() * 5;
+      piece.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+      piece.style.left = `${originX}px`;
+      piece.style.top = `${originY}px`;
+      piece.style.width = `${size}px`;
+      piece.style.height = `${Math.random() < .25 ? size : size * (1.2 + Math.random())}px`;
+      piece.style.borderRadius = Math.random() < .3 ? '50%' : '1.5px';
+      host.appendChild(piece);
+      const angle = Math.random() * Math.PI * 2;
+      const distance = 35 + Math.random() * 110;
+      const dx = Math.cos(angle) * distance;
+      const dy = Math.sin(angle) * distance - 25;
+      const rotation = (Math.random() * 2 - 1) * 300;
+      const animation = piece.animate([
+        { transform: 'translate(-50%, -50%) translate(0, 0) rotate(0deg) scale(1)', opacity: 1 },
+        { transform: `translate(-50%, -50%) translate(${dx * .55}px, ${dy * .55}px) rotate(${rotation * .55}deg) scale(.9)`, opacity: .95, offset: .45 },
+        { transform: `translate(-50%, -50%) translate(${dx}px, ${dy + 70}px) rotate(${rotation}deg) scale(.3)`, opacity: 0 }
+      ], { duration: 650 + Math.random() * 350, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' });
+      animation.onfinish = () => piece.remove();
+    }
+  }
+
+  document.querySelectorAll('.letter-photo').forEach(photo => {
+    const veil = photo.querySelector('.photo-veil');
+    const dots = [...photo.querySelectorAll('.photo-veil-dots i')];
+    if (!veil) return;
+    let taps = 0;
+    let opened = false;
+
+    veil.addEventListener('click', event => {
+      if (opened) return;
+      const photoRect = photo.getBoundingClientRect();
+      const styles = getComputedStyle(photo);
+      const borderLeft = parseFloat(styles.borderLeftWidth) || 0;
+      const borderTop = parseFloat(styles.borderTopWidth) || 0;
+      const isKeyboard = event.clientX === 0 && event.clientY === 0;
+      const x = isKeyboard ? photo.clientWidth / 2 : event.clientX - photoRect.left - borderLeft;
+      const y = isKeyboard ? photo.clientHeight / 2 : event.clientY - photoRect.top - borderTop;
+
+      taps += 1;
+      const isFinal = taps >= PHOTO_TAPS;
+      dots.forEach((dot, index) => dot.classList.toggle('is-filled', index < taps));
+
+      window.clearTimeout(photo._tapTimer);
+      photo.classList.remove('is-tapped');
+      void photo.offsetWidth;
+      photo.classList.add('is-tapped');
+      photo._tapTimer = window.setTimeout(() => photo.classList.remove('is-tapped'), 300);
+
+      if (isFinal) {
+        burstConfetti(photo, x, y, 16);
+        burstConfetti(photo, photo.clientWidth / 2, photo.clientHeight / 2, 44);
+        opened = true;
+        photo.classList.add('is-open');
+        veil.setAttribute('aria-label', 'Foto abierta');
+        veil.disabled = true;
+      } else {
+        burstConfetti(photo, x, y, 13);
+        const remaining = PHOTO_TAPS - taps;
+        veil.setAttribute('aria-label', `Toca ${remaining} ${remaining === 1 ? 'vez' : 'veces'} más para abrir esta foto`);
+      }
+    });
+  });
+
 })();

@@ -385,3 +385,61 @@
 .audio-icon{display:block;width:14px;height:14px;flex:none}
 .group-play-button .audio-icon{width:16px;height:16px}
 .group-audio-icon svg{display:block;width:20px;height:20px}
+
+/* Fotos reales en la carta. */
+.letter-photo{position:relative;margin:0;padding:12px 10px 26px;overflow:hidden;border:8px solid #fffaf0;border-bottom-width:30px;border-radius:2px;background:#e8dfd2;box-shadow:0 10px 22px rgba(58,39,23,.2),inset 0 0 0 1px rgba(102,76,51,.12);transform:rotate(-3deg);transition:transform .25s ease,box-shadow .25s ease}
+.letter-photo:nth-child(2){transform:rotate(3deg)}
+.letter-photo:hover{transform:rotate(0) translateY(-4px);box-shadow:0 15px 26px rgba(58,39,23,.24)}
+.letter-photo img{display:block;width:100%;aspect-ratio:3/4;height:auto;object-fit:cover;object-position:center 30%;border-radius:1px}
+.letter-photo-two img{object-position:center 32%}
+#carta.letter-ready .letter-photo{opacity:0;animation:voice-content-in .6s ease both}
+#carta.letter-ready .letter-photo:nth-child(1){animation-delay:.25s}
+#carta.letter-ready .letter-photo:nth-child(2){animation-delay:.4s}
+@media(max-width:700px){
+  .letter-photo{border-width:6px;border-bottom-width:25px;padding:8px 6px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  #carta.letter-ready .letter-photo{opacity:1;animation:none}
+}
+
+/* Fotos de la carta: portada interactiva, toques y confeti. */
+.letter-photo{overflow:visible}
+.letter-photo-media{position:relative;overflow:hidden;border-radius:1px;background:#d9c8ee}
+.letter-photo-media>img{transition:filter .5s ease,transform .5s ease}
+.letter-photo:not(.is-open) .letter-photo-media>img{filter:blur(18px) saturate(.6) brightness(.92);transform:scale(1.06);user-select:none;-webkit-user-drag:none}
+.letter-photo.is-open .letter-photo-media>img{filter:none;transform:scale(1);animation:photo-open .72s cubic-bezier(.2,.8,.25,1) both}
+.photo-veil{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;border:0;border-radius:1px;cursor:pointer;text-align:center;color:#4b2a67;font-family:var(--sans);background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.55),transparent 45%),linear-gradient(145deg,#e6d6f6,#c9b0e4 55%,#efe4f8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);transition:opacity .45s ease,visibility .45s,transform .45s cubic-bezier(.2,.8,.25,1),filter .2s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
+.photo-veil:after{content:'';position:absolute;inset:8px;border:1px dashed rgba(81,32,120,.28);border-radius:2px;pointer-events:none}
+.photo-veil:hover{filter:brightness(1.04)}
+.photo-veil:active{transform:scale(.97)}
+.photo-veil:focus-visible{outline:3px solid #602596;outline-offset:2px}
+.photo-veil-sparkle{font-size:clamp(17px,3.6vw,23px);line-height:1;color:#6d3b93;text-shadow:0 2px 8px rgba(255,255,255,.7)}
+.photo-veil-text{font:italic 600 clamp(11px,2.4vw,15px)/1.45 var(--serif);letter-spacing:.01em}
+.photo-veil-dots{display:flex;gap:5px;margin-top:2px}
+.photo-veil-dots i{display:block;width:6px;height:6px;border-radius:50%;background:rgba(81,32,120,.2);transition:background .2s,transform .2s}
+.photo-veil-dots i.is-filled{background:#602596;transform:scale(1.18)}
+.letter-photo.is-open .photo-veil{opacity:0;visibility:hidden;transform:scale(1.06);pointer-events:none}
+.letter-photo.is-tapped .letter-photo-media{animation:photo-tap .28s ease}
+.confetti-piece{position:absolute;z-index:6;pointer-events:none;will-change:transform,opacity;box-shadow:0 1px 2px rgba(60,20,90,.18)}
+@keyframes photo-tap{
+  0%{transform:scale(1)}
+  35%{transform:scale(.94) rotate(-.7deg)}
+  70%{transform:scale(1.025) rotate(.5deg)}
+  100%{transform:scale(1)}
+}
+@keyframes photo-open{
+  0%{transform:scale(.9);filter:blur(12px) brightness(1.05)}
+  55%{transform:scale(1.04);filter:blur(0) brightness(1.02)}
+  100%{transform:scale(1);filter:none}
+}
+@media(max-width:700px){
+  .photo-veil{padding:8px;gap:6px}
+  .photo-veil:after{inset:5px}
+  .photo-veil-dots{gap:4px}
+  .photo-veil-dots i{width:5px;height:5px}
+}
+@media(prefers-reduced-motion:reduce){
+  .letter-photo.is-tapped .letter-photo-media,.letter-photo.is-open .letter-photo-media>img{animation:none}
+  .letter-photo:not(.is-open) .letter-photo-media>img{filter:blur(12px)}
+  .photo-veil{transition:opacity .2s ease,visibility .2s}
+}
