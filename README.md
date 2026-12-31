@@ -1,6 +1,6 @@
 # Una chica muy especial
 
-Página estática para Glendy. Abre `index.html` en el navegador.
+Página estática para Maria Karla. Abre `index.html` en el navegador.
 
 ## Fotografías
 

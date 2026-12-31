@@ -5,6 +5,12 @@
   const reasons = document.querySelector('#razones');
   const finale = document.querySelector('#final');
   const cards = [...document.querySelectorAll('.voice-card')];
+  const PLAY_ICON = '<svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5.14v13.72c0 .79.86 1.28 1.54.87l10.9-6.86a1.03 1.03 0 0 0 0-1.74L9.54 4.27A1.03 1.03 0 0 0 8 5.14Z"/></svg>';
+  const PAUSE_ICON = '<svg class="audio-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect fill="currentColor" x="4" y="3.5" width="4.4" height="13" rx="1.4"/><rect fill="currentColor" x="11.6" y="3.5" width="4.4" height="13" rx="1.4"/></svg>';
+
+  document.querySelectorAll('.play-button, .group-play-button').forEach(button => {
+    button.innerHTML = PLAY_ICON;
+  });
 
   requestAnimationFrame(() => requestAnimationFrame(() => welcome.classList.add('intro-ready')));
 
@@ -145,7 +151,7 @@
 
   function setGroupPlaying(playing) {
     document.querySelector('#group-audio-card').classList.toggle('is-playing', playing);
-    groupButton.textContent = playing ? 'Ⅱ' : '▶';
+    groupButton.innerHTML = playing ? PAUSE_ICON : PLAY_ICON;
     groupButton.setAttribute('aria-label', `${playing ? 'Pausar' : 'Reproducir'} canción del grupo`);
   }
 
@@ -166,7 +172,20 @@
     audio.addEventListener('loadedmetadata', () => {
       button.disabled = false;
       card.classList.add('has-audio');
-      duration.textContent = formatTime(audio.duration);
+      if (Number.isFinite(audio.duration)) {
+        duration.textContent = formatTime(audio.duration);
+      } else {
+        const checkDuration = () => {
+          if (!Number.isFinite(audio.duration)) return;
+          audio.removeEventListener('durationchange', checkDuration);
+          audio.removeEventListener('timeupdate', checkDuration);
+          duration.textContent = formatTime(audio.duration);
+          audio.currentTime = 0;
+        };
+        audio.addEventListener('durationchange', checkDuration);
+        audio.addEventListener('timeupdate', checkDuration);
+        audio.currentTime = 1e101;
+      }
     });
     audio.addEventListener('error', () => {
       button.disabled = true;
@@ -194,12 +213,13 @@
         setPlaying(card, false);
       }
     });
+    if (audio.readyState >= 1) audio.dispatchEvent(new Event('loadedmetadata'));
   });
 
   function setPlaying(card, playing) {
     card.classList.toggle('is-playing', playing);
     const button = card.querySelector('.play-button');
-    button.textContent = playing ? 'Ⅱ' : '▶';
+    button.innerHTML = playing ? PAUSE_ICON : PLAY_ICON;
     button.setAttribute('aria-label', `${playing ? 'Pausar' : 'Reproducir'} audio de ${card.dataset.name}`);
   }
 

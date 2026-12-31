@@ -379,3 +379,9 @@
   .butterfly-three{bottom:5%;left:4%}
 }
 @media(prefers-reduced-motion:reduce){.butterfly{animation:none}}
+
+/* Iconos SVG nítidos y centrados en los reproductores de audio. */
+.play-button,.group-play-button{display:grid;place-items:center;padding:0;line-height:0}
+.audio-icon{display:block;width:14px;height:14px;flex:none}
+.group-play-button .audio-icon{width:16px;height:16px}
+.group-audio-icon svg{display:block;width:20px;height:20px}

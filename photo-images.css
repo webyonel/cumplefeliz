@@ -4,8 +4,8 @@
 .hero-photo[data-photo]{background-position:center 38%}
 .med-grid{grid-template-columns:1fr 1fr;grid-template-rows:1fr}
 .med-grid .tall{grid-row:auto}
-.med-grid [data-photo="img/glendy2.jpg"]{background-position:center 35%}
-.med-grid [data-photo="img/glendy3.jpg"]{background-position:center 30%}
+.med-grid [data-photo="img/maria-karla2.jpg"]{background-position:center 35%}
+.med-grid [data-photo="img/maria-karla3.jpg"]{background-position:center 30%}
 .travel-main{background-position:center 45%}
 .travel-small{background-position:center 45%}
 .reading-photo{background-position:center 40%}
