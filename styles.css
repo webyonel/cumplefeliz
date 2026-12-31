@@ -464,3 +464,29 @@
   .photo-veil{transition:opacity .2s ease,visibility .2s}
 }
 @media(prefers-reduced-motion:reduce){.reason-card-inner{transition:none}}
+
+/* Última sección bloqueada hasta después del 1ro de enero. */
+.finale-card .finale-content{display:none}
+.finale-card.is-unlocked .finale-content{display:block}
+.finale-card.is-unlocked .finale-locked{display:none}
+.finale-locked{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 0 4px;text-align:center}
+.finale-lock-icon{width:76px;height:76px;display:grid;place-items:center;margin:0 auto 18px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#e7d6f5 65%,#d9c2ed);color:#602596;box-shadow:0 10px 24px rgba(62,21,95,.14),inset 0 0 0 1px rgba(255,255,255,.7);animation:finale-float 3.4s ease-in-out infinite}
+.finale-lock-icon svg{display:block;width:36px;height:36px}
+.finale-locked .eyebrow{color:#602596;margin-bottom:12px}
+.finale-locked h2{margin:0 0 14px;color:#332a39;font:500 clamp(36px,6vw,56px)/1.08 var(--serif);letter-spacing:-.03em}
+.finale-locked h2 em{display:block;color:#602596;font-weight:500}
+.finale-locked-note{max-width:370px;margin:0 auto;color:#70627a;font-size:14px;line-height:1.8}
+.finale-locked-sparkles{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:20px;color:#b38acb;font-size:14px}
+.finale-locked-sparkles i{font-style:normal;animation:finale-twinkle 2.4s ease-in-out infinite}
+.finale-locked-sparkles i:nth-child(2){animation-delay:.5s;font-size:18px;color:#602596}
+.finale-locked-sparkles i:nth-child(3){animation-delay:1s;font-size:11px}
+@keyframes finale-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes finale-twinkle{0%,100%{opacity:.45;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
+@media(max-width:700px){
+  .finale-locked .eyebrow{margin-bottom:10px}
+  .finale-locked h2{font-size:clamp(30px,8.5vw,38px)}
+  .finale-locked-note{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  .finale-lock-icon,.finale-locked-sparkles i{animation:none}
+}

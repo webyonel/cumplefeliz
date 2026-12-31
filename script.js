@@ -81,6 +81,7 @@
       finale.classList.add('active');
       finale.setAttribute('aria-hidden', 'false');
       requestAnimationFrame(() => finale.classList.add('final-ready'));
+      updateFinaleGate();
       updateGroupGate();
     }, 360);
   });
@@ -121,6 +122,17 @@
     groupButton.disabled = groupAudio.readyState < 1;
   }
 
+  const finaleCard = document.querySelector('.finale-card');
+  const finaleLocked = document.querySelector('#finale-locked');
+  const finaleContent = document.querySelector('#finale-content');
+
+  function updateFinaleGate() {
+    const unlocked = Date.now() >= releaseDate.getTime();
+    finaleCard.classList.toggle('is-unlocked', unlocked);
+    finaleLocked.setAttribute('aria-hidden', String(unlocked));
+    finaleContent.setAttribute('aria-hidden', String(!unlocked));
+  }
+
   groupAudio.addEventListener('loadedmetadata', () => {
     updateGroupGate();
     groupDuration.textContent = formatTime(groupAudio.duration);
@@ -155,6 +167,7 @@
     groupButton.setAttribute('aria-label', `${playing ? 'Pausar' : 'Reproducir'} canción del grupo`);
   }
 
+  updateFinaleGate();
   updateGroupGate();
 
   cards.forEach(card => {
