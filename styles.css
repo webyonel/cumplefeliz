@@ -490,3 +490,11 @@
 @media(prefers-reduced-motion:reduce){
   .finale-lock-icon,.finale-locked-sparkles i{animation:none}
 }
+
+/* Foto real de La Última Mesa en la portada. */
+.welcome-photo-real{overflow:hidden;background:#e9dff0}
+.welcome-photo-real img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.9)}
+.welcome-photo-real:before{z-index:1;pointer-events:none}
+.welcome-photo-real .photo-sparkle,.welcome-photo-real .photo-caption{z-index:2;text-shadow:0 1px 5px rgba(40,20,50,.28)}
+.welcome-photo-real .photo-caption{color:#fff}
+.voice-card[hidden]{display:none}
