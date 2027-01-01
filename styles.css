@@ -498,3 +498,194 @@
 .welcome-photo-real .photo-sparkle,.welcome-photo-real .photo-caption{z-index:2;text-shadow:0 1px 5px rgba(40,20,50,.28)}
 .welcome-photo-real .photo-caption{color:#fff}
 .voice-card[hidden]{display:none}
+
+/* Nuevo ambiente: fondo lila suave y mariposas en movimiento. */
+body{
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.92) 0,transparent 28%),
+    radial-gradient(ellipse at 88% 22%,rgba(224,195,245,.72) 0,transparent 34%),
+    radial-gradient(ellipse at 48% 100%,rgba(246,211,235,.58) 0,transparent 42%),
+    #f0e5f8;
+}
+#mensajes.active,
+.letter-screen,
+.reasons-screen,
+.finale-screen{
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.55) 0,transparent 28%),
+    radial-gradient(ellipse at 88% 22%,rgba(224,195,245,.58) 0,transparent 35%),
+    linear-gradient(145deg,#f0e5f8 0%,#eadcf5 52%,#f7e7f2 100%);
+}
+.welcome-photo-real{box-shadow:0 25px 65px rgba(89,52,117,.2)}
+.butterfly{opacity:.34;animation-duration:5.2s}
+.butterfly-one{top:12%;left:4%;animation-delay:-.7s}
+.butterfly-two{top:31%;right:5%;animation-duration:4.7s;animation-delay:-2.3s}
+.butterfly-three{bottom:8%;left:8%;animation-duration:5.8s;animation-delay:-4s}
+.butterfly-four{top:20%;left:28%;font-size:clamp(14px,1.8vw,22px);animation-duration:4.4s;animation-delay:-1.6s}
+.butterfly-five{top:68%;right:18%;font-size:clamp(17px,2.1vw,26px);animation-duration:5.5s;animation-delay:-3.2s}
+.butterfly-six{top:44%;left:12%;font-size:clamp(13px,1.7vw,21px);animation-duration:4.9s;animation-delay:-.4s}
+.butterfly-seven{bottom:23%;right:7%;font-size:clamp(15px,2vw,24px);animation-duration:6s;animation-delay:-4.8s}
+@media(max-width:700px){
+  .butterfly-one{top:10%;left:2%}
+  .butterfly-two{top:29%;right:2%}
+  .butterfly-three{bottom:5%;left:4%}
+  .butterfly-four{top:22%;left:24%}
+  .butterfly-five{top:64%;right:10%}
+  .butterfly-six{top:47%;left:5%}
+  .butterfly-seven{bottom:18%;right:3%}
+}
+
+/* Las mariposas atraviesan la pantalla y desaparecen en los extremos. */
+.butterfly{
+  animation-name:butterfly-cross;
+  animation-timing-function:cubic-bezier(.35,.05,.35,1);
+  animation-iteration-count:infinite;
+}
+.butterfly-two,.butterfly-four,.butterfly-six{animation-direction:reverse}
+@keyframes butterfly-cross{
+  0%{opacity:0;transform:translate3d(-130px,35px,0) rotate(-18deg) scale(.72)}
+  9%{opacity:0;transform:translate3d(-90px,18px,0) rotate(-12deg) scale(.8)}
+  18%{opacity:.34;transform:translate3d(0,0,0) rotate(-5deg) scale(1)}
+  44%{opacity:.42;transform:translate3d(34vw,-24px,0) rotate(10deg) scale(1.05)}
+  70%{opacity:.34;transform:translate3d(70vw,22px,0) rotate(-8deg) scale(.95)}
+  88%{opacity:0;transform:translate3d(106vw,-10px,0) rotate(14deg) scale(.75)}
+  100%{opacity:0;transform:translate3d(120vw,20px,0) rotate(20deg) scale(.65)}
+}
+@media(prefers-reduced-motion:reduce){
+  .butterfly{opacity:.28;transform:none;animation:none}
+}
+
+/* Movimiento continuo y más lento, sin pausas visibles. */
+.butterfly{animation-duration:14s}
+.butterfly-one{animation-duration:15s}
+.butterfly-two{animation-duration:13s}
+.butterfly-three{animation-duration:17s}
+.butterfly-four{animation-duration:12s}
+.butterfly-five{animation-duration:16s}
+.butterfly-six{animation-duration:14.5s}
+.butterfly-seven{animation-duration:18s}
+@keyframes butterfly-cross{
+  0%{opacity:0;transform:translate3d(-135px,28px,0) rotate(-14deg) scale(.75)}
+  4%{opacity:.34;transform:translate3d(-70px,12px,0) rotate(-9deg) scale(.9)}
+  25%{opacity:.38;transform:translate3d(22vw,-18px,0) rotate(5deg) scale(1)}
+  50%{opacity:.42;transform:translate3d(48vw,18px,0) rotate(12deg) scale(1.05)}
+  75%{opacity:.35;transform:translate3d(75vw,-15px,0) rotate(-7deg) scale(.96)}
+  94%{opacity:.3;transform:translate3d(108vw,16px,0) rotate(10deg) scale(.82)}
+  98%{opacity:0;transform:translate3d(116vw,4px,0) rotate(16deg) scale(.7)}
+  100%{opacity:0;transform:translate3d(120vw,20px,0) rotate(20deg) scale(.65)}
+}
+
+/* Las mariposas quedan detrás de fotos, tarjetas y contenido. */
+.butterfly-decor{z-index:2}
+.topbar{position:relative;z-index:5}
+.welcome-photo,
+.voice-card,
+.letter-paper,
+.letter-photo,
+.reasons-list .reason-card,
+.finale-card{position:relative;z-index:3}
+
+/* Asegura que las mariposas nunca cubran una fotografía. */
+.welcome-photo,
+.letter-photo,
+.finale-card,
+.voice-card,
+.reason-card{z-index:20;isolation:isolate}
+.welcome-photo-real img{position:relative;z-index:0}
+.welcome-photo-real:before{z-index:1}
+.welcome-photo-real .photo-sparkle,
+.welcome-photo-real .photo-caption{z-index:2}
+
+/* Capa definitiva: la decoración queda detrás de todo el contenido. */
+.butterfly-decor{z-index:1}
+main{position:relative;z-index:3}
+
+/* Capa intermedia: mariposas visibles en el fondo, nunca sobre el contenido. */
+main{position:relative;z-index:auto}
+.butterfly-decor{z-index:4}
+.welcome-copy,
+.messages-heading,
+.voice-list,
+.continue-button,
+.end-note,
+.reasons-wrap{position:relative;z-index:5}
+.welcome-photo,
+.letter-paper,
+.letter-photo,
+.finale-card,
+.voice-card,
+.reason-card{z-index:20}
+
+/* Capas específicas de la carta y las razones. */
+.letter-screen{position:relative}
+.letter-paper{isolation:isolate}
+.reasons-wrap{z-index:auto}
+.reasons-heading,
+.reasons-signoff,
+.continue-final,
+.back-to-letter{position:relative;z-index:5}
+.reasons-list{position:relative;z-index:auto}
+.reasons-list .reason-card{z-index:auto;isolation:auto}
+.reasons-list .reason-card.is-open{z-index:20;isolation:isolate}
+
+/* Cuando está abierta la carta, su panel blanco tapa la decoración. */
+body:has(#carta.active) .butterfly-decor{z-index:1}
+body:has(#carta.active) .letter-paper{position:relative;z-index:10;isolation:isolate}
+body:has(#carta.active) .letter-paper::before{z-index:0}
+body:has(#carta.active) .letter-paper>*{position:relative;z-index:1}
+
+/* En la carta no hay mariposas sobre el texto ni sobre el panel blanco. */
+body:has(#carta.active) .butterfly-decor{display:none}
+
+/* Los reproductores de voz siempre quedan por encima de las mariposas. */
+#mensajes .voice-list{position:relative;z-index:20;isolation:isolate}
+#mensajes .voice-card{position:relative;z-index:21;isolation:isolate}
+
+/* Mariposas discretas en los bordes, sin cruzar la pantalla. */
+.butterfly{
+  animation-name:butterfly-edge;
+  animation-duration:6s;
+  animation-timing-function:ease-in-out;
+  animation-iteration-count:infinite;
+  opacity:.3;
+}
+.butterfly-one{top:11%;left:2%;animation-duration:6.5s}
+.butterfly-two{top:34%;right:2%;animation-duration:7.2s}
+.butterfly-three{bottom:8%;left:3%;animation-duration:5.8s}
+.butterfly-four{top:20%;left:auto;right:17%;animation-duration:6.8s}
+.butterfly-five{top:auto;bottom:28%;right:4%;animation-duration:7.5s}
+.butterfly-six{top:56%;left:1%;animation-duration:6.2s}
+.butterfly-seven{top:auto;bottom:45%;right:1%;animation-duration:8s}
+@keyframes butterfly-edge{
+  0%,100%{opacity:.22;transform:translate3d(0,0,0) rotate(-8deg) scale(.94)}
+  25%{opacity:.34;transform:translate3d(8px,-10px,0) rotate(3deg) scale(1)}
+  50%{opacity:.38;transform:translate3d(14px,-2px,0) rotate(9deg) scale(1.04)}
+  75%{opacity:.3;transform:translate3d(5px,8px,0) rotate(-2deg) scale(.98)}
+}
+.butterfly-two,.butterfly-four,.butterfly-six{animation-direction:reverse}
+@media(max-width:700px){
+  .butterfly-one{top:10%;left:1%}
+  .butterfly-two{top:31%;right:1%}
+  .butterfly-three{bottom:5%;left:2%}
+  .butterfly-four{top:19%;right:10%}
+  .butterfly-five{bottom:25%;right:2%}
+  .butterfly-six{top:52%;left:1%}
+  .butterfly-seven{bottom:40%;right:1%}
+}
+
+/* En la carta vuelven a verse solo alrededor del panel blanco. */
+body:has(#carta.active) .butterfly-decor{display:block;z-index:1}
+body:has(#carta.active) .letter-paper{position:relative;z-index:10;isolation:isolate}
+
+/* En la carta, las mariposas se mantienen fuera de los márgenes del panel. */
+body:has(#carta.active) .letter-screen{padding-left:34px;padding-right:34px}
+body:has(#carta.active) .butterfly-one,
+body:has(#carta.active) .butterfly-three,
+body:has(#carta.active) .butterfly-six{left:-14px;right:auto}
+body:has(#carta.active) .butterfly-two,
+body:has(#carta.active) .butterfly-four,
+body:has(#carta.active) .butterfly-five,
+body:has(#carta.active) .butterfly-seven{right:-14px;left:auto}
+@media(max-width:700px){
+  body:has(#carta.active) .letter-screen{padding-left:32px;padding-right:32px}
+}
